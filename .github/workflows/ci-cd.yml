@@ -3,7 +3,7 @@ name: CI/CD Practice 3.1.61
 
 on:
   push:
-    branches: [main]
+   branches: [main, error-test]
   workflow_dispatch:
 
 permissions:
