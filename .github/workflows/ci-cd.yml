@@ -3,7 +3,9 @@ name: CI/CD Practice 3.1.61
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      - error-test
   workflow_dispatch:
 
 permissions:
@@ -20,11 +22,13 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Check website files
-        run: |
-          test -f index.html
-          echo "Website file found"
+        run: test -f index.html
 
-      - name: Upload website artifact
+      - name: Build website
+        run: |
+          echo "Website build completed"
+
+      - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
@@ -37,13 +41,14 @@ jobs:
       - name: Get project files
         uses: actions/checkout@v4
 
-      - name: Check HTML content
+      - name: Check website content
         run: |
           grep -q "Проверка работоспособности CI/CD" index.html
-          echo "Test passed"
+          echo "All tests passed"
 
   deploy:
     name: Deploy website
+    if: github.ref == 'refs/heads/main'
     needs: [build, test]
     runs-on: ubuntu-latest
     environment:
